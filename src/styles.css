@@ -1,0 +1,76 @@
+*{box-sizing:border-box}
+html,body,#root{height:100%;margin:0}
+.app-root{display:flex;height:100vh;font-family:Segoe UI,Roboto,Arial,Helvetica,sans-serif}
+.sidebar{width:200px;background:#232628;color:#fff;padding:24px 18px}
+.sidebar .brand{color:#1e90ff; margin:0 0 14px; font-size:26px; font-weight:700}
+.sidebar nav{display:flex;flex-direction:column;gap:10px}
+.sidebar button{background:transparent;border:none;color:#cfcfcf;text-align:left;padding:8px 6px;cursor:pointer;font-size:15px;border-left:4px solid transparent}
+.sidebar button:hover{color:#fff;border-left-color:#1e90ff}
+.main-area{flex:1;display:flex;align-items:stretch;justify-content:flex-start;background:#f5f6f8;padding:24px;overflow:auto}
+.center{color:#222;font-size:20px}
+.game-wrapper{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+#game-container{width:100%;height:100%;}
+
+/* Pokemon component adjustments */
+.pokemon-container{width:100%;height:100%;background:transparent;border-radius:4px;box-shadow:none;display:flex;flex-direction:column;gap:12px}
+.example-header{padding:6px 20px}
+.example-header h1{color:#c8102e;font-size:44px;margin:4px 0 4px;font-weight:800}
+.pokemon-content{display:flex;align-items:flex-start;gap:0;padding:0 18px 24px}
+.pokemon-list{width:220px;padding:18px 20px;border-right:1px solid #e6e6e6;background:#fff;border-radius:6px}
+.pokemon-right{flex:1;padding:24px;background:#fff;border-radius:6px;margin-left:12px}
+.pokemon-list ul{list-style:none;padding:0;margin:0;max-height:68vh;overflow:auto}
+.pokemon-list li{padding:8px 6px;border-bottom:1px solid #f6f6f6}
+.pokemon-link{color:#333;text-decoration:none;text-transform:capitalize}
+.pokemon-link:hover{color:#1e90ff}
+.list-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.list-controls{display:flex;gap:6px}
+.arrow{background:#fff;border:1px solid #ddd;padding:6px 8px;border-radius:6px;cursor:pointer}
+
+.list-row{display:flex;align-items:center;justify-content:space-between}
+.select-btn{margin-left:8px;padding:4px 8px;border-radius:6px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.select-btn.selected{background:#e6f7e6;border-color:#2f9d2f}
+.pagination{margin-top:12px;display:flex;gap:8px}
+.pagination button{padding:8px 12px;border:1px solid #0b5ed7;background:#0b5ed7;color:#fff;border-radius:4px;cursor:pointer}
+.pagination button[disabled]{opacity:0.5;cursor:default}
+
+/* badge lists used in the details panel (types, abilities, moves) */
+.badge-list{list-style:none;padding:0;margin:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge-item{padding:6px 10px;background:#f6f6f6;border-radius:6px;font-size:14px;display:inline-flex;align-items:center}
+
+/* selected pokemons bar */
+.selected-bar{display:flex;gap:10px;align-items:center;padding:10px 12px;background:transparent;min-height:56px;overflow-x:auto}
+.selected-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid #eee;flex:0 0 auto}
+.selected-card img{width:42px;height:42px;object-fit:contain;display:block}
+
+/* details layout */
+.details-wrap{display:flex;gap:18px;align-items:flex-start}
+.details-left{flex:1;padding-right:18px;border-right:1px solid #eee;min-height:200px}
+.details-right{width:320px;display:flex;align-items:center;justify-content:center}
+.detail-image{width:300px;height:300px;object-fit:contain}
+.details-title{text-transform:uppercase;margin:0 0 8px;font-size:20px}
+
+/* prevent clipping inside the right panel and allow scrolling when content overflows */
+.pokemon-right{overflow:auto}
+
+/* make badge items wrap cleanly and visible */
+.badge-item{padding:8px 12px;background:#f6f6f6;border-radius:8px;font-size:14px;display:inline-flex;align-items:center;white-space:normal}
+
+/* cards game */
+.cards-grid{display:flex;flex-wrap:wrap;gap:12}
+.card-item{width:100px;height:120px;display:flex;align-items:center;justify-content:center;border-radius:8px;cursor:pointer}
+/* Cards game styles */
+.cards-page{padding:20px}
+.cards-title{font-size:20px;margin:0 0 12px}
+.cards-grid{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.card-item{width:110px;height:140px;border-radius:10px;box-shadow:0 3px 6px rgba(0,0,0,0.12);cursor:pointer;perspective:800px}
+.card-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .35s}
+.card-item.flipped .card-inner{transform:rotateY(180deg)}
+.card-front,.card-back{position:absolute;inset:0;border-radius:8px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden}
+/* show the BACK by default and FRONT when .flipped is applied */
+.card-front{background:#fff;border:1px solid #eee;transform:rotateY(180deg)}
+.card-back{background:#6b3b1e;transform:none}
+.card-back-oval{width:46px;height:66px;background:#2c1608;border-radius:40px}
+.card-front-img{width:72px;height:72px;object-fit:contain}
+.card-front-placeholder{padding:8px;font-size:12px;text-transform:capitalize}
+.cards-empty{color:#222;padding:20px}
+.btn-primary{background:#0b5ed7;color:#fff;border:none;padding:8px 12px;border-radius:6px;cursor:pointer}
