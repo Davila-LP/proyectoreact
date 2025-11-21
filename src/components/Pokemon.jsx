@@ -14,7 +14,7 @@ export default function Pokemon(){
     setLoading(true)
     fetch(url)
       .then((response)=>{
-        if (!response.ok) throw new Error('Error al obtener los datos de la API')
+        if (!response.ok) throw new Error('Error  al obtener los datos de la API')
         return response.json()
       })
       .then((data)=>{
